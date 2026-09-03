@@ -26,33 +26,6 @@ A modern, editorial full-stack developer portfolio built with **React** and **Vi
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- npm
-
-### Installation & Run
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Bhavanesh-stack/portfolio-bhavaneshl.git
-   cd portfolio-bhavaneshl
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser.
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
----
 
 ## 📬 Contact
 
