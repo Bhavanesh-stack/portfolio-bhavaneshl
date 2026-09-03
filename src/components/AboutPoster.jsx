@@ -170,7 +170,7 @@ export default function AboutPoster() {
                     </div>
                   ))}
                 </div>
-                <div>
+                <div style={{ marginBottom: "2.8rem" }}>
                 <h2 className="b-heading">INTERESTS</h2>
                 <p className="b-interest-text">
                   Full-Stack Web Development | Computer Vision &amp; AI | Android Systems | Problem Solving | Open Source | UI Architecture
