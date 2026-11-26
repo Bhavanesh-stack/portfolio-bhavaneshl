@@ -1,4 +1,5 @@
 import React from 'react';
+import ScrambledText from './ScrambledText';
 
 export default function SoftSkills() {
   const softSkills = [
@@ -11,13 +12,22 @@ export default function SoftSkills() {
     'Self-Directed Learning'
   ];
 
+  const quoteText = 'The best code is written by someone who cares — about the problem, the user, and the craft.';
+
   return (
     <section className="softskills-section" id="skills" aria-label="Working Style & Philosophy">
       <div className="container">
         <div className="softskills-grid">
           <div>
             <blockquote className="soft-quote-text">
-              "The best code is written by someone who <em>cares</em> — about the problem, the user, and the craft."
+              "<ScrambledText
+                text={quoteText}
+                radius={90}
+                duration={1.0}
+                speed={0.5}
+                scrambleChars=".:"
+                trigger="inview"
+              />"
             </blockquote>
           </div>
 

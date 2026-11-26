@@ -135,7 +135,16 @@ button {
   left: 0;
   right: 0;
   z-index: 500;
+  background: rgba(13, 11, 9, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s;
+}
+
+[data-theme="light"] .nav-header {
+  background: rgba(248, 246, 240, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-header.stuck {
@@ -1598,4 +1607,69 @@ button {
   .projects-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ════════════════════════════════════════════
+   SPOTLIGHT CARD
+════════════════════════════════════════════ */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(62, 248, 189, 0.20);
+  border-radius: 4px;
+  transition: border-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  --spotlight-opacity: 0;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(62, 248, 189, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(62, 248, 189, 0.12);
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(62, 248, 189, 0.14),
+    transparent 70%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.spotlight-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(62, 248, 189, 0.07) 0%,
+    transparent 60%
+  );
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+  opacity: var(--spotlight-opacity, 0);
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make project-card-wrapper fill grid cell */
+.project-card-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-wrapper .project-card {
+  flex: 1;
+  border: none;
 }

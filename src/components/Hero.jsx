@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import heroBg from '../assets/hero-bg.jpg';
+import ScrambledText from './ScrambledText';
 
 export default function Hero() {
   const blob1Ref = useRef(null);
@@ -42,7 +43,6 @@ export default function Hero() {
         if (displayedText.length < currentFullText.length) {
           setDisplayedText(currentFullText.slice(0, displayedText.length + 1));
         } else {
-          // Pause at complete text before starting to delete
           const pauseTimer = setTimeout(() => setIsDeleting(true), 2400);
           return () => clearTimeout(pauseTimer);
         }
@@ -60,7 +60,7 @@ export default function Hero() {
   }, [displayedText, isDeleting, currentRoleIndex]);
 
   const techStack = [
-    'React', 'Node.js', 'Python', 'OpenCV', 'MediaPipe', 'Java', 'Android', 
+    'React', 'Node.js', 'Python', 'OpenCV', 'MediaPipe', 'Java', 'Android',
     'MongoDB', 'SQL', 'Hugging Face', 'REST APIs', 'Git', 'Linux', 'Figma'
   ];
 
@@ -139,8 +139,16 @@ export default function Hero() {
           </p>
         </div>
 
+        {/* ScrambledText on the code-tag line */}
         <p className="hero-code-tag animate-in" style={{ animationDelay: '0.45s' }}>
-          // full-stack · AI/CV · mobile · systems builder
+          <ScrambledText
+            text="// full-stack · AI/CV · mobile · systems builder"
+            radius={90}
+            duration={1.0}
+            speed={0.5}
+            scrambleChars=".:"
+            trigger="inview"
+          />
         </p>
 
         <div className="hero-contact-links animate-in" style={{ animationDelay: '0.55s' }}>

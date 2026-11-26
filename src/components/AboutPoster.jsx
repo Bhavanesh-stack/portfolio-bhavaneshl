@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import profileImg from '../assets/profile.png';
+import ScrambledText from './ScrambledText';
 
 export default function AboutPoster() {
   const sectionRef = useRef(null);
@@ -46,6 +47,8 @@ export default function AboutPoster() {
     { name: 'GIT', width: '85%' }
   ];
 
+  const bioText = 'A curious third-year B.Tech IT student building knowledge through code, creative challenges and experimentation. Eager to learn, share, and build products that make a genuine difference.';
+
   return (
     <section className="behance-spread-section" id="about" ref={sectionRef} aria-label="About Bhavanesh L">
       {/* Graph paper grid */}
@@ -60,7 +63,7 @@ export default function AboutPoster() {
 
           {/* ═════════ LEFT PAGE ═════════ */}
           <div className="notebook-page-left">
-            
+
             {/* Top-left Contact Meta Strip */}
             <div className="b-contact-meta">
               <a href="mailto:bhavanesh643@gmail.com" className="b-contact-link" aria-label="Email">
@@ -90,10 +93,10 @@ export default function AboutPoster() {
 
             {/* Photo Stage with User's Portrait */}
             <div className="b-photo-stage">
-              <img 
-                src={profileImg} 
-                alt="Bhavanesh L — Portrait" 
-                className="b-portrait-img" 
+              <img
+                src={profileImg}
+                alt="Bhavanesh L — Portrait"
+                className="b-portrait-img"
                 loading="eager"
               />
 
@@ -102,20 +105,24 @@ export default function AboutPoster() {
                 <p className="b-hello-title">HELLO,</p>
                 <p className="b-hello-name">I am <strong>Bhavanesh L</strong></p>
                 <p className="b-hello-bio">
-                  A curious third-year B.Tech IT student building knowledge through code, 
-                  creative challenges and <strong>experimentation.</strong> Eager to learn, 
-                  share, and build products that make a genuine difference.
+                  <ScrambledText
+                    text={bioText}
+                    radius={90}
+                    duration={1.0}
+                    speed={0.5}
+                    scrambleChars=".:"
+                    trigger="inview"
+                  />
                 </p>
               </div>
             </div>
 
           </div>
 
-          {/* ═════════ RIGHT PAGE ═════════ */}
           {/* ═════════ RIGHT PAGE (3 COLUMNS) ═════════ */}
           <div className="notebook-page-right">
 
-            {/* Column 1: EDUCATION, LANGUAGES, INTERESTS */}
+            {/* Column 1: EDUCATION, LANGUAGES, CORE CS */}
             <div className="b-col">
               <div>
                 <h2 className="b-heading">EDUCATION</h2>
@@ -135,7 +142,8 @@ export default function AboutPoster() {
                 <h2 className="b-heading">LANGUAGES</h2>
                 <p className="b-tag-row">TAMIL &nbsp;|&nbsp; ENGLISH &nbsp;|&nbsp; HINDI</p>
               </div>
- <div>
+
+              <div>
                 <h2 className="b-heading">CORE CS</h2>
                 <div className="b-item">
                   <h3 className="b-item-title">Data Structures &amp; Algorithms</h3>
@@ -150,10 +158,9 @@ export default function AboutPoster() {
                   <p className="b-item-sub">Processes, Threads, Sockets, TCP/IP</p>
                 </div>
               </div>
-              
             </div>
 
-            {/* Column 2: SKILLS WITH BARS */}
+            {/* Column 2: SKILLS WITH BARS + INTERESTS */}
             <div className="b-col">
               <div>
                 <h2 className="b-heading">SKILLS</h2>
@@ -162,24 +169,24 @@ export default function AboutPoster() {
                     <div className="b-skill-row" key={i}>
                       <span className="b-skill-label">{skill.name}</span>
                       <div className="b-bar-slot">
-                        <div 
-                          className="b-bar-fill" 
+                        <div
+                          className="b-bar-fill"
                           data-target={skill.width}
                         />
                       </div>
                     </div>
                   ))}
                 </div>
-                <div style={{ marginBottom: "2.8rem" }}>
-                <h2 className="b-heading">INTERESTS</h2>
-                <p className="b-interest-text">
-                  Full-Stack Web Development | Computer Vision &amp; AI | Android Systems | Problem Solving | Open Source | UI Architecture
-                </p>
-              </div>
+                <div style={{ marginBottom: '2.8rem' }}>
+                  <h2 className="b-heading">INTERESTS</h2>
+                  <p className="b-interest-text">
+                    Full-Stack Web Development | Computer Vision &amp; AI | Android Systems | Problem Solving | Open Source | UI Architecture
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Column 3: EXPERIENCE, CERTIFICATIONS, CORE CS */}
+            {/* Column 3: EXPERIENCE, CERTIFICATIONS */}
             <div className="b-col">
               <div>
                 <h2 className="b-heading">EXPERIENCE</h2>
@@ -218,8 +225,6 @@ export default function AboutPoster() {
                   <p className="b-item-sub">2026</p>
                 </div>
               </div>
-
-             
             </div>
 
           </div>

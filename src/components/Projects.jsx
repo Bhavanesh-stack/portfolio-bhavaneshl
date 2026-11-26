@@ -1,4 +1,5 @@
 import React from 'react';
+import SpotlightCard from './SpotlightCard';
 
 export default function Projects() {
   const projectsData = [
@@ -86,34 +87,42 @@ export default function Projects() {
 
         <div className="projects-grid">
           {projectsData.map((project, idx) => (
-            <article className="project-card" key={idx}>
-              <span className="card-num-ghost" aria-hidden="true">{project.num}</span>
+            <SpotlightCard
+              key={idx}
+              className="project-card-wrapper"
+              spotlightColor="#3ef8bd"
+              glareOpacity={0.07}
+              borderColor="rgba(62,248,189,0.20)"
+            >
+              <article className="project-card">
+                <span className="card-num-ghost" aria-hidden="true">{project.num}</span>
 
-              <h3 className="card-title">{project.title}</h3>
-              <p className="card-description">{project.desc}</p>
+                <h3 className="card-title">{project.title}</h3>
+                <p className="card-description">{project.desc}</p>
 
-              <ul className="card-highlights">
-                {project.highlights.map((item, hIdx) => (
-                  <li key={hIdx}>{item}</li>
-                ))}
-              </ul>
-
-              <div className="card-footer">
-                <div className="card-tags">
-                  {project.tags.map((tag, tIdx) => (
-                    <span className="tag-badge" key={tIdx}>{tag}</span>
+                <ul className="card-highlights">
+                  {project.highlights.map((item, hIdx) => (
+                    <li key={hIdx}>{item}</li>
                   ))}
+                </ul>
+
+                <div className="card-footer">
+                  <div className="card-tags">
+                    {project.tags.map((tag, tIdx) => (
+                      <span className="tag-badge" key={tIdx}>{tag}</span>
+                    ))}
+                  </div>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card-action-link"
+                  >
+                    View on GitHub →
+                  </a>
                 </div>
-                <a 
-                  href={project.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="card-action-link"
-                >
-                  View on GitHub →
-                </a>
-              </div>
-            </article>
+              </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>
