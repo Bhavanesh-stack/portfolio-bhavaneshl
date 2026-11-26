@@ -7,41 +7,17 @@ import SoftSkills from './components/SoftSkills.jsx';
 import Contact from './components/Contact.jsx';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('bl-theme') || 'dark';
-  });
-  const [showTopBtn, setShowTopBtn] = useState(false);
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('bl-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowTopBtn(window.scrollY > 500);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <div className="app-layout">
-      {/* Visual grain layer */}
-      <div className="grain-overlay" aria-hidden="true" />
-
-      {/* Navigation */}
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-
-      {/* Main Sections */}
+    <div className="app-root">
+      <Navbar />
       <main>
         <Hero />
         <AboutPoster />
@@ -49,12 +25,10 @@ export default function App() {
         <SoftSkills />
         <Contact />
       </main>
-
-      {/* Back to top button */}
-      <button 
-        className={`back-to-top-btn ${showTopBtn ? 'visible' : ''}`}
-        onClick={scrollToTop}
-        aria-label="Scroll back to top"
+      <button
+        className={`back-to-top ${showTop ? 'visible' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
       >
         ↑
       </button>
