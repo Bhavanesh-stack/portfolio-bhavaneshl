@@ -1,33 +1,54 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'about', label: 'About' },
+];
 
 export default function Navbar() {
-  const [activeSection, setActiveSection] = useState('hero');
-  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
+  const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navLinks = [
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' },
-  ];
+  const navRef = useRef(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      const sections = ['hero', 'about', 'projects', 'skills', 'contact'];
-      const offset = window.scrollY + 120;
-      for (const id of [...sections].reverse()) {
-        const el = document.getElementById(id);
+      const heroEl = document.getElementById('home');
+      const heroHeight = heroEl ? heroEl.offsetHeight : 600;
+      setPastHero(window.scrollY > heroHeight * 0.65);
+
+      const offset = window.scrollY + 140;
+      for (const item of [...NAV_ITEMS].reverse()) {
+        const el = document.getElementById(item.id);
         if (el && el.offsetTop <= offset) {
-          setActiveSection(id);
+          setActive(item.id);
           break;
         }
       }
     };
+
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setMobileOpen(false);
+    const onOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
+    };
+  }, [mobileOpen]);
 
   const scrollTo = (e, id) => {
     e.preventDefault();
@@ -36,60 +57,114 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-pill">
-        {/* Logo */}
-        <a href="#hero" onClick={(e) => scrollTo(e, 'hero')} className="navbar-brand" aria-label="Bhavanesh L">
-          <img src="/logo.svg" alt="" className="navbar-logo-img" aria-hidden="true" />
-          <span className="navbar-brand-text">BL</span>
+    <header ref={navRef} className="fixed top-0 inset-x-0 z-50 flex flex-col items-center px-4 pt-3.5 pointer-events-none">
+      <div
+        className={`pointer-events-auto w-full max-w-2xl rounded-full px-3 py-1.5 flex items-center justify-between transition-all duration-300 border ${
+          pastHero
+            ? 'bg-[#0E0F12]/92 border-white/12 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+            : 'bg-[#0E0F12]/45 border-white/20 shadow-[0_8px_28px_rgba(0,0,0,0.22)] backdrop-blur-md'
+        }`}
+      >
+        {/* Brand */}
+        <a
+          href="#home"
+          onClick={(e) => scrollTo(e, 'home')}
+          className="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-white/10 transition-colors"
+          aria-label="Bhavanesh L — Home"
+        >
+          <img src="/logo.svg" alt="" className="w-5 h-5" aria-hidden="true" />
+          <span className="font-pixel text-xs tracking-wider" style={{ color: 'var(--hero-accent)' }}>
+            BL
+          </span>
         </a>
 
-        {/* Desktop nav */}
-        <nav className="navbar-links" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={(e) => scrollTo(e, link.id)}
-              className={`navbar-link ${activeSection === link.id ? 'active' : ''}`}
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Desktop links */}
+        <nav className="hidden sm:flex items-center gap-1" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = active === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => scrollTo(e, item.id)}
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors ${
+                  isActive ? 'text-white' : 'text-slate-200/85 hover:text-white'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-pill-active"
+                    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-white/12 border border-white/15 -z-10"
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* CTA */}
-        <a href="/resume.pdf" download className="navbar-cta">
-          Resume ↓
-        </a>
+        {/* Quick GitHub link on desktop + mobile toggle */}
+        <div className="flex items-center gap-1.5">
+          <a
+            href="https://github.com/Bhavanesh-stack"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-[#0E0F12] transition-transform hover:scale-95"
+            style={{ backgroundColor: 'var(--hero-accent)' }}
+          >
+            GitHub ↗
+          </a>
 
-        {/* Mobile hamburger */}
-        <button
-          className={`navbar-hamburger ${mobileOpen ? 'open' : ''}`}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-        >
-          <span /><span /><span />
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="sm:hidden w-9 h-9 rounded-full flex flex-col items-center justify-center gap-1.5 hover:bg-white/10 transition-colors"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            <span
+              className={`w-4 h-0.5 bg-white rounded transition-transform duration-200 ${
+                mobileOpen ? 'translate-y-1 rotate-45' : ''
+              }`}
+            />
+            <span
+              className={`w-4 h-0.5 bg-white rounded transition-transform duration-200 ${
+                mobileOpen ? '-translate-y-1 -rotate-45' : ''
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="navbar-mobile-drawer">
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={(e) => scrollTo(e, link.id)}
-              className="navbar-mobile-link"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a href="/resume.pdf" download className="navbar-mobile-link accent">Resume ↓</a>
-        </div>
-      )}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduced ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            aria-label="Mobile navigation"
+            className="sm:hidden pointer-events-auto mt-2 w-full max-w-2xl rounded-2xl bg-[#121419]/95 backdrop-blur-xl border border-white/12 p-2.5 flex flex-col gap-1 shadow-2xl"
+          >
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => scrollTo(e, item.id)}
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  active === item.id
+                    ? 'bg-white/10 text-white'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

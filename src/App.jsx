@@ -1,37 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
-import AboutPoster from './components/AboutPoster.jsx';
-import Projects from './components/Projects.jsx';
-import SoftSkills from './components/SoftSkills.jsx';
-import Contact from './components/Contact.jsx';
+import ProjectsSection from './components/ProjectsSection.jsx';
+import StackSection from './components/StackSection.jsx';
+import AboutSection from './components/AboutSection.jsx';
+import Footer from './components/Footer.jsx';
 
 export default function App() {
-  const [showTop, setShowTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <div className="app-root">
-      <Navbar />
-      <main>
-        <Hero />
-        <AboutPoster />
-        <Projects />
-        <SoftSkills />
-        <Contact />
-      </main>
-      <button
-        className={`back-to-top ${showTop ? 'visible' : ''}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-      >
-        ↑
-      </button>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0E0F12] text-slate-200">
+        <Navbar />
+        <main>
+          <Hero />
+          <ProjectsSection />
+          <StackSection />
+          <AboutSection />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

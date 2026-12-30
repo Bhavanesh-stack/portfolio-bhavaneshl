@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavanesh L — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Bhavanesh L with a meadow landing scene and floating pink fish. Shows projects, skills, education and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Pinyon+Script&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f6ca02;--ink:#141c10;--leaf:#1e2a17;--cream:#fbf6e6;--pink:#f59ac0}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font:400 17px/1.6 "Inter Tight",system-ui,sans-serif}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#3f93d4}
+.stage{--sw:max(100vw,177.9vh);--sh:calc(var(--sw)/1.7785);position:absolute;width:var(--sw);height:var(--sh);left:50%;transform:translateX(-50%);top:calc((max(100vh,520px) - var(--sh))*.7)}
+@supports (height:100svh){.stage{--sw:max(100vw,177.9svh);top:calc((max(100svh,520px) - var(--sh))*.7)}}
+.bg{width:100%;height:100%;display:block}
+.fish{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);animation:bob var(--t) ease-in-out var(--d) infinite}
+@keyframes bob{50%{translate:6% -14%;rotate:-3deg}}
+.lockup{position:absolute;left:31.05%;top:55.92%;width:35.3%}.lockup h1 img{width:100%;display:block}
+.year{position:absolute;left:31.05%;width:37.8%;top:94.6%;text-align:center;color:var(--y);font-size:max(13px,calc(var(--sw)*.013))}
+.arrow{position:absolute;left:17.8%;top:49.2%;width:3.6%;min-width:44px;aspect-ratio:1;color:var(--y);transition:transform .2s}.arrow:hover{transform:scale(1.15) rotate(45deg)}
+.spark{position:absolute;left:49.2%;top:17%;width:14.8%;color:var(--y);animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.55;scale:.92}}
+nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:20px clamp(16px,4vw,48px);font-weight:600;color:#fff;text-shadow:0 1px 8px #0007}
+nav div{display:flex;gap:clamp(12px,2.5vw,32px)}nav a{text-decoration:none}nav a:hover{color:var(--y)}
+@media (max-aspect-ratio:1/1){
+.fish{left:calc(50% - 50vw + var(--mx)*1vw);top:calc(var(--my)*1%);width:calc(var(--mw)*1vw)}
+.lockup{left:calc(50% - 45vw);width:90vw;top:auto;bottom:10%}.year{left:calc(50% - 45vw);width:90vw}
+.arrow{left:calc(50% - 22px);top:58%}.spark{left:calc(50% - 14vw);top:19%;width:44vw}}
+</style>
+<header class="hero" id="top">
+<nav><a href="#top">Bhavanesh L</a><div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<div class="stage">
+<img class="bg" src="bg.jpg" alt="">
+<svg class="spark" viewBox="0 0 380 156" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M0 78H135M245 78H380M190 0C190 45 212 78 245 78C212 78 190 111 190 156C190 111 168 78 135 78C168 78 190 45 190 0Z"/></svg>
+<img class="fish" src="fish-a.webp" alt="" style="--x:19.98;--y:9.65;--w:8.14;--mx:8;--my:12;--mw:27;--d:0.0s;--t:5s">
+<img class="fish" src="fish-b.webp" alt="" style="--x:7.94;--y:38.99;--w:8.94;--mx:-3;--my:33;--mw:27;--d:-0.9s;--t:6s">
+<img class="fish" src="fish-f.webp" alt="" style="--x:8.9;--y:60.05;--w:13.98;--mx:2;--my:50;--mw:30;--d:-1.8s;--t:7s">
+<img class="fish" src="fish-d.webp" alt="" style="--x:67.72;--y:31.05;--w:7.75;--mx:68;--my:23;--mw:25;--d:-2.7s;--t:5s">
+<img class="fish" src="fish-b.webp" alt="" style="--x:82.85;--y:44.5;--w:8.94;--mx:70;--my:40;--mw:29;--d:-3.6s;--t:6s">
+<img class="fish" src="fish-f.webp" alt="" style="--x:74.52;--y:62.77;--w:11.27;--mx:66;--my:53;--mw:30;--d:-4.5s;--t:7s">
+<img class="fish" src="fish-a.webp" alt="" style="--x:85.79;--y:16.51;--w:6.57;--mx:70;--my:9;--mw:19;--d:-5.4s;--t:5s">
+<img class="fish" src="fish-d.webp" alt="" style="--x:44.04;--y:44.02;--w:4.93;--mx:40;--my:41;--mw:16;--d:-6.3s;--t:6s">
+<a class="arrow" href="#work" aria-label="See my work"><svg viewBox="0 0 94 94" fill="none" stroke="currentColor" stroke-width="3"><circle cx="47" cy="47" r="45"/><path d="M28 66L66 28M36 27H67V58"/></svg></a>
+<div class="lockup"><h1><img src="title.webp" alt="Quiet blooms are soft"></h1></div>
+<p class="year">@2026</p>
+</div></header>
+<style>
+main section{max-width:1080px;margin:0 auto;padding:clamp(64px,10vw,120px) 24px 0}
+h2{font:600 clamp(40px,7vw,72px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--y);margin-bottom:32px}
+h2 i{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400;font-size:1.35em;margin-right:.02em}h2 u{font-family:"Pixelify Sans",monospace;text-decoration:none}
+.lead{font-size:clamp(21px,2.6vw,30px);line-height:1.45;max-width:30em}
+</style>
+<main>
+<section id="about"><h2><i>A</i>bo<u>u</u>t</h2>
+<p class="lead">I'm Bhavanesh, a third-year B.Tech Information Technology student in Chennai. I build web apps from interface to database, along with AI-assisted and computer vision tools.</p></section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:var(--leaf);text-decoration:none;border:1px solid #ffffff14;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--y)}.card h3{font-size:23px;line-height:1.25;padding-right:28px}.card p{opacity:.85;flex:1}.card span{color:var(--pink);font-size:14px}.card b{position:absolute;top:24px;right:24px;color:var(--y);font-size:22px}
+.card:first-child{grid-column:1/-1;background:var(--y);color:var(--ink)}.card:first-child span,.card:first-child b{color:var(--ink)}.card:first-child p{max-width:36em;font-size:20px}
+</style>
+<section id="work"><h2><i>S</i>elected w<u>o</u>rk</h2><div class="grid">
+<a class="card" href="https://github.com/Bhavanesh-stack/SECURE-CONTEXT" target="_blank" rel="noopener"><h3>SECURE-CONTEXT</h3><p>A developer security tool that scans code and prompts to stop API keys and credentials leaking into AI tools.</p><span>Python · JavaScript · Static analysis</span><b aria-hidden="true">↗</b></a>
+<a class="card" href="https://github.com/Bhavanesh-stack/Hand-Gesture-Controller" target="_blank" rel="noopener"><h3>Hand Gesture Controller</h3><p>Real-time webcam hand tracking that turns gestures into smooth, low-latency mouse control.</p><span>Python · OpenCV · MediaPipe</span><b aria-hidden="true">↗</b></a>
+<a class="card" href="https://github.com/Bhavanesh-stack/smart-blood-donor-connect" target="_blank" rel="noopener"><h3>Smart Blood Donor Connect</h3><p>Location-based matching of blood donors and recipients, with live interactive maps.</p><span>Node.js · Express · Leaflet.js · Tailwind CSS</span><b aria-hidden="true">↗</b></a>
+<a class="card" href="https://github.com/Bhavanesh-stack/Elder-Care-AI-Platform" target="_blank" rel="noopener"><h3>Elder-Care AI Platform</h3><p>A web platform with AI support features that helps families and caregivers with daily elderly care.</p><span>JavaScript · Full-stack · AI integration</span><b aria-hidden="true">↗</b></a>
+<a class="card" href="https://github.com/Bhavanesh-stack/Hangly_v1" target="_blank" rel="noopener"><h3>Hangly</h3><p>An interactive web app built around a responsive layout and smooth, everyday usability.</p><span>JavaScript · Frontend</span><b aria-hidden="true">↗</b></a>
+</div></section>
+<style>
+.row{display:grid;grid-template-columns:220px 1fr;gap:8px 24px;padding:18px 0;border-top:1px solid #ffffff22}dt{color:var(--y);font-weight:600}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+<section id="skills"><h2><i>S</i>kil<u>l</u>s</h2><dl>
+<div class="row"><dt>Languages</dt><dd>Python, Java, JavaScript, C</dd></div>
+<div class="row"><dt>Frontend</dt><dd>React, HTML, CSS, Tailwind CSS</dd></div>
+<div class="row"><dt>Backend & data</dt><dd>Node.js, Express, REST APIs, SQL, MongoDB</dd></div>
+<div class="row"><dt>AI & vision</dt><dd>Hugging Face APIs, OpenCV, MediaPipe</dd></div>
+<div class="row"><dt>Design</dt><dd>Figma, Photoshop, Illustrator, Canva</dd></div>
+<div class="row"><dt>Tools</dt><dd>Git, GitHub, VS Code, Linux, Vercel</dd></div>
+<div class="row"><dt>Fundamentals</dt><dd>Data structures & algorithms, OOP, DBMS, Operating systems, Computer networks</dd></div>
+</dl></section>
+<section id="education"><h2><i>E</i>ducat<u>i</u>on</h2><dl>
+<div class="row"><dt>2024 – 2028</dt><dd>B.Tech, Information Technology — Panimalar Engineering College, Chennai</dd></div>
+<div class="row"><dt>2023 – 2024</dt><dd>Higher Secondary (Bio-Maths) — St. Bede's Anglo Indian Higher Secondary School</dd></div>
+<div class="row"><dt>2024 – 2025</dt><dd>Full Stack Development, 6-month program: HTML/CSS/JS, React, Node.js</dd></div>
+<div class="row"><dt>2026</dt><dd>NPTEL Python Programming, 4-week course</dd></div></dl></section>
+<style>
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{font:600 16px "Inter Tight",sans-serif;color:var(--cream);background:none;border:1.5px solid var(--y);border-radius:99px;padding:12px 24px;text-decoration:none;cursor:pointer}.btn:hover{background:var(--y);color:var(--ink)}
+footer{text-align:center;color:var(--y);padding:96px 24px 32px;font-size:14px}
+</style>
+<section id="contact"><h2><i>S</i>ay hel<u>l</u>o</h2>
+<p class="lead">Have a project or an opportunity in mind? Write to me at <a href="mailto:bhavanesh643@gmail.com">bhavanesh643@gmail.com</a></p>
+<div class="links"><button class="btn" id="copy">Copy email</button><a class="btn" href="https://github.com/Bhavanesh-stack" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/bhavanesh-l-swe" target="_blank" rel="noopener">LinkedIn</a></div></section>
+</main>
+<footer>Bhavanesh L · Chennai · @2026</footer>
+<script>
+document.getElementById('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('bhavanesh643@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above'}};
+</script></body></html>
